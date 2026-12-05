@@ -4,35 +4,23 @@ import java.util.*;
 
 public class CanPlaceFlowers {
     public boolean canPlaceFlowers(int[] flowerbed, int n) {
-        for (int i = 0; i < flowerbed.length; i++) {
-
+        if (n == 0) {
+            return true;
+        }
+        int len = flowerbed.length;
+        int i = 0;
+        while (i < len) {
+            if (flowerbed[i] == 1) {
+                i += 2;
+            } else if ((i == 0 || flowerbed[i - 1] == 0) && (i == len - 1 || flowerbed[i + 1] == 0)) {
+                if (--n == 0) {
+                    return true;
+                }
+                i += 2;
+            } else {
+                i++;
+            }
         }
         return false;
     }
-}
-
-class Intersect {
-    public int[] intersect(int[] nums1, int[] nums2) {
-        HashMap<Integer, Integer> map = new HashMap<>();
-        List<Integer> result = new ArrayList<>();
-
-        for (int num : nums1) {
-            map.put(num, map.getOrDefault(num, 0) + 1);
-        }
-
-        for (int num : nums2) {
-            if (map.containsKey(num) && map.get(num) > 0) {
-                result.add(num);
-                map.put(num, map.get(num) - 1);
-            }
-        }
-        int[] arr = new int[result.size()];
-        int i = 0;
-        for (int num : result) {
-            arr[i++] = num;
-        }
-        return arr;
-    }
-
-
 }
